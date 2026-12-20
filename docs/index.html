@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Office Mod: every Claude Code subagent gets its own cubicle</title>
+<meta name="description" content="Every Claude Code subagent gets its own cubicle. A Claude Code mod: a live pane with each agent's task, cost, time on the clock and slacking or clocked-out status.">
+<link rel="canonical" href="https://hertn.github.io/office-mod/">
+<meta name="theme-color" content="#0e1418">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Office Mod">
+<meta property="og:title" content="Office Mod: every Claude Code subagent gets its own cubicle">
+<meta property="og:description" content="Every Claude Code subagent gets its own cubicle. A Claude Code mod: a live pane with each agent's task, cost, time on the clock and slacking or clocked-out status.">
+<meta property="og:url" content="https://hertn.github.io/office-mod/">
+<meta property="og:image" content="https://hertn.github.io/office-mod/screenshots/1-office.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Office Mod",
+  "description": "Every Claude Code subagent gets its own cubicle. A Claude Code mod: a live pane with each agent's task, cost, time on the clock and slacking or clocked-out status.",
+  "url": "https://hertn.github.io/office-mod/",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Claude Code mod",
+  "operatingSystem": "macOS, Linux, Windows",
+  "downloadUrl": "https://github.com/hertn/office-mod",
+  "image": "https://hertn.github.io/office-mod/icon.svg",
+  "screenshot": "https://hertn.github.io/office-mod/screenshots/1-office.png",
+  "license": "https://github.com/hertn/office-mod/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "hertn", "url": "https://github.com/hertn" },
+  "sameAs": ["https://github.com/hertn/office-mod"]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0e1418; --surface:#151d22; --surface-2:#1e2a31; --line:#28363e;
+  --text:#eef5f7; --text-2:#b4c4cb; --text-3:#87989f;
+  --accent:#4fd1c5; --btn:#2b6cb0; --r:14px;
+  --fill:rgba(120,120,128,.24); --fill-2:rgba(120,120,128,.36);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{text-align:center;padding-top:40px;padding-bottom:40px}
+.hero img.icon{width:96px;height:96px;border-radius:22px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:18px 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.tag{color:var(--text-2);margin:0 0 18px;font-size:1.2rem}
+.lede{max-width:640px;margin:0 auto 28px;font-size:1.1rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;background:var(--fill);color:var(--text);transition:transform .12s,opacity .12s,background-color .12s}
+.btn:hover{background:var(--fill-2)}
+.btn.primary{background:var(--btn);color:#fff}
+.btn.primary:hover{opacity:.9}
+.btn:active{transform:scale(.97);opacity:.8}
+.btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+.note{color:var(--text-3);font-size:.9rem;margin-top:14px}
+section.wrap{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+@media (max-width:600px){section.wrap{padding-top:40px;padding-bottom:40px}}
+h2{font-size:1.8rem;margin:0 0 20px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card p{margin:0;color:var(--text-2)}
+.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feat .card{display:flex;flex-direction:column;gap:6px}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);margin-bottom:6px}
+.ic svg{width:22px;height:22px}
+.honest{max-width:720px}
+.honest li{margin-bottom:8px;color:var(--text-2)}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.9rem}
+code{background:var(--surface-2);padding:2px 6px;border-radius:6px;font-size:.9em}
+pre code{background:none;padding:0}
+ul.say{columns:2 300px;padding-left:1.2em;color:var(--text-2)}
+ul.say li{margin-bottom:6px;break-inside:avoid}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--text-3);font-size:.9rem;text-align:center}
+.hub{padding-top:16px}
+.hub a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--fill);text-decoration:none;font-weight:600;font-size:.95rem;color:var(--text-2)}
+.hub a:hover{background:var(--fill-2);color:var(--text)}
+.hub a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+
+/* screenshots: one big picture, arrows, and a strip of thumbnails under it */
+.gal.wrap{padding-top:40px}
+.gal>*{max-width:960px;margin-left:auto;margin-right:auto}
+section.wrap{padding-top:56px;padding-bottom:56px}   /* .wrap's side padding would otherwise cancel the section spacing */
+@media (max-width:600px){section.wrap{padding-top:40px;padding-bottom:40px}.gal.wrap{padding-top:28px}}
+.gal-stage{position:relative;height:0;padding-top:62.5%;background:#0c0b0e;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}   /* a 16:10 frame (padding trick: older Safari has no aspect-ratio) */
+.gal-stage img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;display:block}   /* the whole picture always fits, never cropped */
+.gal-btn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(120,120,128,.24);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gal-btn svg{width:22px;height:22px;display:block}
+.gal-btn:hover{background:rgba(120,120,128,.4)}
+.gal-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gal-on{position:absolute;top:50%;transform:translateY(-50%);background:rgba(20,20,24,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}   /* arrows on the big picture */
+.gal-on:hover{background:rgba(40,40,46,.9)}
+.gal-on.gal-prev{left:12px}.gal-on.gal-next{right:12px}
+.gal-cap{margin:12px 0 0;color:rgba(235,235,245,.72);font-size:.95rem;text-align:center;min-height:1.5em}
+.gal-strip{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.gal-strip button:first-child{margin-left:auto}.gal-strip button:last-child{margin-right:auto}   /* centred, but scrolls from the start when it overflows */
+.gal-strip button{flex:0 0 auto;padding:0;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;opacity:.55;transition:opacity .15s,border-color .15s}
+.gal-strip button:hover{opacity:.85}
+.gal-strip button[aria-current="true"]{opacity:1;border-color:#fff}
+.gal-strip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gal-strip img{display:block;height:56px;width:auto;border-radius:7px}
+@media (max-width:700px){.gal-strip img{height:44px}.gal-cap{font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){.gal-strip button{transition:none}}
+.gal-stage img{cursor:zoom-in}
+dialog.gal-lb{border:0;padding:0;margin:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
+dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
+.gal-lb-in{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 72px 76px}
+.gal-lb-in img{display:block;max-width:100%;max-height:calc(100vh - 176px);width:auto;height:auto;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.gal-lb-cap{margin:12px 0 0;color:rgba(235,235,245,.75);font-size:.95rem;text-align:center}
+.gal-lb .gal-btn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(40,40,46,.88)}
+.gal-lb .gal-btn:hover{background:rgba(70,70,78,.95)}
+.gal-lb .gal-prev{left:12px}.gal-lb .gal-next{right:12px}
+.gal-lb .gal-close{top:14px;right:14px;transform:none}
+#lbImg{cursor:zoom-in;touch-action:none;transform-origin:center;transition:transform .15s;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#lbImg.zoomed{cursor:grab}#lbImg.drag{transition:none}#lbImg.zoomed.drag{cursor:grabbing}
+.gal-zoom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(40,40,46,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gal-zoom button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.gal-zoom button:hover{background:rgba(255,255,255,.14)}
+.gal-zoom button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.gal-zoom #lbFit{width:auto;padding:0 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.gal-zoom span{min-width:52px;text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums;color:rgba(235,235,245,.85)}
+@media (prefers-reduced-motion:reduce){#lbImg{transition:none}}
+@media (max-width:700px){.gal-lb-in{padding:60px 8px 80px}.gal-lb .gal-prev,.gal-lb .gal-next{top:auto;bottom:16px;transform:none}}
+</style>
+</head>
+<body>
+<nav class="hub wrap" aria-label="More by hertn"><a href="https://hertn.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg> All projects by hertn</a></nav>
+<main>
+  <header class="hero wrap">
+    <img class="icon" src="icon.svg" width="96" height="96" alt="Office Mod icon: a white desk between two cubicle walls on a teal-to-blue rounded square">
+    <h1>Office <span>Mod</span></h1>
+    <p class="tag">Every Claude Code subagent gets its own cubicle.</p>
+    <p class="lede">Open the Office pane and watch your agents at work: each one sits in a numbered cubicle with its task, what it is doing right now, its cost and how long it's been on the clock. Workers that go quiet for five minutes are marked slacking, finished ones clock out with a toast and a chime, and a Dismiss button (or Dismiss all done) clears them away, and more.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href="https://github.com/hertn/office-mod" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+    <p class="note">A free, open source mod (MIT) for Claude Code. The pictures are mock-ups drawn from the pane's real layout.</p>
+  </header>
+  <section class="wrap gal" id="gal" aria-label="Screenshots">
+    <div class="gal-stage">
+      <img id="galImg" src="screenshots/1-office.png" alt="Claude Code with the Office pane docked on the right: four agents in numbered cubicles, two working, two done">
+      <button type="button" class="gal-btn gal-on gal-prev" id="galPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="gal-btn gal-on gal-next" id="galNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="gal-cap" id="galCap">The Office docked beside the chat: two at work, two done  ·  1 of 3</p>
+    <div class="gal-strip">
+        <button type="button" data-src="screenshots/1-office.png" data-cap="The Office docked beside the chat: two at work, two done" aria-label="Show: The Office docked beside the chat: two at work, two done" aria-current="true"><img src="screenshots/1-office.png" alt="Claude Code with the Office pane docked on the right: four agents in numbered cubicles, two working, two done" loading="lazy"></button>
+        <button type="button" data-src="screenshots/2-slacking.png" data-cap="A slacker, a failure, a worker waiting for you, and a clock-out toast" aria-label="Show: A slacker, a failure, a worker waiting for you, and a clock-out toast"><img src="screenshots/2-slacking.png" alt="One agent marked slacking, one failed, one waiting, and a clocked-out toast" loading="lazy"></button>
+        <button type="button" data-src="screenshots/3-cubicles.png" data-cap="Close up: six cubicles, every mood" aria-label="Show: Close up: six cubicles, every mood"><img src="screenshots/3-cubicles.png" alt="Close-up of the Office pane with six cubicles" loading="lazy"></button>
+    </div>
+    <dialog class="gal-lb" id="galLb" aria-label="Screenshot, full size">
+      <div class="gal-lb-in">
+        <img id="lbImg" src="" alt="" draggable="false">
+        <p class="gal-lb-cap" id="lbCap"></p>
+      </div>
+      <button type="button" class="gal-btn gal-prev" id="lbPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="gal-btn gal-next" id="lbNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="gal-btn gal-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="gal-zoom" role="group" aria-label="Zoom">
+        <button type="button" id="lbOut" aria-label="Zoom out">−</button>
+        <span id="lbZoom" aria-live="polite">100%</span>
+        <button type="button" id="lbIn" aria-label="Zoom in">+</button>
+        <button type="button" id="lbFit" aria-label="Fit to screen">Fit</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="wrap" aria-labelledby="features">
+    <h2 id="features">Features</h2>
+    <div class="feat">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></div><h3>A cubicle per agent</h3><p>Every subagent gets a numbered, bordered cubicle with its task and the line it is working on right now. Green is working, yellow waiting or slacking, blue done, red failed.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>On the clock</h3><p>Clock-in and clock-out times, how long each agent has been at it, and what it cost so far. The header adds up the whole office.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div><h3>Slacking spotted</h3><p>Five minutes with no tokens moving, no tool call in flight and no model request is slacking. Long test runs count as work, and waiting for you never counts.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Toasts and a chime</h3><p>A toast when a worker starts slacking, clocks out or fails, and a chime when it clocks out, so you can look away.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></div><h3>Dismiss when done</h3><p>A Dismiss button on each finished cubicle, Dismiss all done in the header, or <code>/office-clear</code>. Finished cubicles stay until you clear them.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>Tidier agent list</h3><p>Claude Code's own agent list under the prompt folds to one line. <code>/agentlist</code> unfolds it. Try it all with mock agents: <code>/office-demo</code>.</p></div>
+    </div>
+  </section>
+
+
+  <section class="wrap" aria-labelledby="commands">
+    <h2 id="commands">Commands</h2>
+    <ul class="say">
+      <li><code>/office</code> opens the Office pane. It also opens by itself when an agent starts.</li>
+      <li><code>/office-demo</code> fills the office with mock agents, and takes them away again.</li>
+      <li><code>/office-clear</code> clears every finished cubicle.</li>
+      <li><code>/agentlist</code> folds or unfolds Claude Code's agent list under the prompt.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="install">
+    <h2 id="install">Install</h2>
+    <p>At the prompt of a Claude Code terminal session:</p>
+    <pre><code>/plugin install office --marketplace hertn/office-mod</code></pre>
+    <p>Answer <code>y</code> to add the marketplace, then press Enter for the user scope. The mod is active right away, and in every session after that. From a shell:</p>
+    <pre><code>claude plugin install office --marketplace hertn/office-mod</code></pre>
+    <p>In the Claude desktop app, click + next to the prompt box, then Plugins, Add marketplace with <code>hertn/office-mod</code>, then Add plugin. Needs a Claude Code version with mods. Details are in the <a href="https://github.com/hertn/office-mod#readme" target="_blank" rel="noopener">README</a>.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="support">
+    <h2 id="support">Support</h2>
+    <p>Office Mod is free and open source. If it kept your agents in line, you can <a href="https://ko-fi.com/hertn" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  </section>
+</main>
+<footer class="wrap">
+  Made by <a href="https://github.com/hertn" target="_blank" rel="noopener">hertn</a> with Claude. <a href="https://hertn.github.io/" target="_blank" rel="noopener">More projects</a>. Source on <a href="https://github.com/hertn/office-mod" target="_blank" rel="noopener">GitHub</a>. Not affiliated with Anthropic.
+</footer>
+<script>
+(() => {   // the screenshot gallery: arrows, the arrow keys, a swipe or a thumbnail change the big picture
+  const g = document.getElementById('gal'); if (!g) return;
+  const lb = document.getElementById('galLb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  const big = document.getElementById('galImg'), cap = document.getElementById('galCap'), th = [...g.querySelectorAll('.gal-strip button')]; let i = 0, resetZoom = () => {};
+  const show = n => {
+    i = (n + th.length) % th.length; const t = th[i], im = t.querySelector('img');
+    big.src = t.dataset.src; big.alt = im.alt; cap.textContent = t.dataset.cap + '  ·  ' + (i + 1) + ' of ' + th.length;
+    lbImg.src = big.src; lbImg.alt = big.alt; lbCap.textContent = cap.textContent; resetZoom();
+    th.forEach((b, k) => b.setAttribute('aria-current', String(k === i))); const sp = t.parentNode, a = t.getBoundingClientRect(), b = sp.getBoundingClientRect(); sp.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;   // scroll only the strip sideways, never the page
+  };
+  th.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  document.getElementById('galPrev').onclick = () => show(i - 1);
+  document.getElementById('galNext').onclick = () => show(i + 1);
+  // the big picture opens full size; the arrows, keys and swipes keep working there (Esc or a click outside closes)
+  if (lb.showModal) {
+    big.addEventListener('click', () => { lbImg.src = big.src; lbImg.alt = big.alt; lbCap.textContent = cap.textContent; lb.showModal(); });
+    document.getElementById('lbPrev').onclick = () => show(i - 1);
+    document.getElementById('lbNext').onclick = () => show(i + 1);
+    document.getElementById('lbClose').onclick = () => lb.close();
+    lb.addEventListener('click', e => { if (moved) { moved = false; return; } if (e.target === lb || e.target.classList.contains('gal-lb-in')) lb.close(); });
+    // zoom: − / + / Fit, the mouse wheel, a click (real size, again = fit), +/-/0 keys, pinch; drag moves a zoomed picture
+    let z = 1, tx = 0, ty = 0, moved = false, pinch = null; const ptr = new Map(), zl = document.getElementById('lbZoom');
+    const fit = () => lbImg.offsetWidth / (lbImg.naturalWidth || lbImg.offsetWidth || 1);   // fitted size / real size
+    const apply = () => {
+      const mx = Math.max(0, (lbImg.offsetWidth * z - innerWidth) / 2 + 24), my = Math.max(0, (lbImg.offsetHeight * z - innerHeight) / 2 + 24);
+      if (z <= 1) tx = ty = 0; else { tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); }
+      lbImg.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`; lbImg.classList.toggle('zoomed', z > 1);
+      zl.textContent = Math.round(z * fit() * 100) + '%';
+    };
+    const zoomAt = (z2, px = innerWidth / 2, py = innerHeight / 2) => {   // keep the point under the mouse/fingers still
+      z2 = Math.max(1, Math.min(Math.max(4, 3 / fit()), z2));
+      const r = lbImg.getBoundingClientRect(), cx = r.left + r.width / 2 - tx, cy = r.top + r.height / 2 - ty;
+      tx = px - cx - (z2 / z) * (px - cx - tx); ty = py - cy - (z2 / z) * (py - cy - ty); z = z2; apply();
+    };
+    resetZoom = () => { z = 1; tx = ty = 0; apply(); };
+    lbImg.addEventListener('load', apply);
+    document.getElementById('lbIn').onclick = () => zoomAt(z * 1.5);
+    document.getElementById('lbOut').onclick = () => zoomAt(z / 1.5);
+    document.getElementById('lbFit').onclick = () => resetZoom();
+    lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z * Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY); }, { passive: false });
+    lb.addEventListener('keydown', e => { if (e.key === '+' || e.key === '=') zoomAt(z * 1.5); else if (e.key === '-') zoomAt(z / 1.5); else if (e.key === '0') resetZoom(); });
+    lb.addEventListener('pointerdown', e => { if (e.target !== lbImg) moved = false; });
+    lbImg.addEventListener('pointerdown', e => {
+      lbImg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; lbImg.classList.add('drag');
+      if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z }; }
+    });
+    lbImg.addEventListener('pointermove', e => {
+      const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      if (Math.abs(dx) + Math.abs(dy) > 1) moved = true;
+      if (pinch && ptr.size === 2) { const [a, b] = [...ptr.values()]; zoomAt(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+      else if (z > 1) { tx += dx; ty += dy; apply(); }
+    });
+    const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; if (!ptr.size) lbImg.classList.remove('drag'); };
+    lbImg.addEventListener('pointerup', up); lbImg.addEventListener('pointercancel', up);
+    lbImg.addEventListener('click', e => { if (moved) return; if (z > 1) resetZoom(); else zoomAt(Math.max(2, 1 / fit()), e.clientX, e.clientY); });
+    addEventListener('resize', () => { if (lb.open) apply(); });
+    let x1 = null, multi = false;   // a one-finger swipe flips, but only when not zoomed
+    lb.addEventListener('touchstart', e => { if (e.touches.length > 1) multi = true; else x1 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (e.touches.length) return; const m = multi; multi = false; if (x1 === null || m || z > 1) { x1 = null; return; } const dx = e.changedTouches[0].clientX - x1; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x1 = null; });
+  } else big.style.cursor = 'default';
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); } });
+  let x0 = null; const st = g.querySelector('.gal-stage');
+  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+</script>
+</body>
+</html>

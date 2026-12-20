@@ -1,0 +1,6 @@
+{
+  "name": "office-mod",
+  "owner": { "name": "hertn" },
+  "description": "Office Mod for Claude Code: every subagent gets its own cubicle.",
+  "plugins": [{ "name": "office", "source": "./" }]
+}
