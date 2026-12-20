@@ -59,6 +59,7 @@ The Office opens by itself when an agent starts (as a sidebar, on terminals wide
 - `in 10:14 out 10:22`, when it clocked in and out, and how long it has been on the clock
 - its cost (`≈` when Claude Code gives no price and the mod estimates it from tokens)
 - the line it is working on right now
+- a **▾ Expand** button that shows the full task, progress and its last 20 tool calls
 - a **✕ Dismiss** button once it is done or failed
 
 The header counts who is at work, done and failed, adds up the total cost, and has a
