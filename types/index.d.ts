@@ -1,6 +1,6 @@
 // One tool call on an agent's desk log: the tool, a short detail, when.
 export type Call = { tool: string; detail: string; at: number }
-// Last 3 calls per agent, newest last, and how many it has made.
+// Last 20 calls per agent, newest last, and how many it has made.
 export type Activity = { log: Call[]; count: number }
 // What the office last told the person about an agent, and when it clocked out.
 export type Mood = 'working' | 'waiting' | 'slacking' | 'done' | 'failed' | 'idle'
@@ -32,6 +32,8 @@ declare module 'claude-code' {
       // Finished cubicles kept until /office-clear.
       kept: Shaped<Record<string, Desk>>
       cleared: Shaped<string[]>
+      // Cubicle ids opened with Expand.
+      expanded: Shaped<string[]>
     }
   }
 }

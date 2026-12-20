@@ -7,7 +7,7 @@ const PANE = 'office'
 // Running with no sign of life (tokens moving, a tool call in flight, a model request) for 5 min = slacking.
 const SLACK_MS = 5 * 60 * 1000
 const CHIME = 'assets/chime.wav'
-// Last 3 tool calls per agent id, from tool.call events.
+// Last 20 tool calls per agent id, from tool.call events.
 const activity = atom({ plugin: 'office', key: 'activity' } as const, {}, { shape: 'activity-2' })
 // Each agent's mood as last told, so a toast fires once per transition; and its clock-out time.
 const seen = atom({ plugin: 'office', key: 'seen' } as const, {}, { shape: 'seen-1' })
@@ -24,6 +24,8 @@ const rowsOpen = atom({ plugin: 'office', key: 'rowsOpen' } as const, false, { s
 const kept = atom({ plugin: 'office', key: 'kept' } as const, {}, { shape: 'kept-1' })
 // Cubicles cleared by /office-clear while finished; they come back only if the agent works again.
 const cleared = atom({ plugin: 'office', key: 'cleared' } as const, [], { shape: 'cleared-1' })
+// Cubicles opened with Expand, to show the full task, progress and recent tool calls.
+const expanded = atom({ plugin: 'office', key: 'expanded' } as const, [], { shape: 'expanded-1' })
 
 const isOut = (d: Desk) => [d.status, d.taskStatus].some(s => s === 'completed' || s === 'failed' || s === 'killed')
 
@@ -229,7 +231,7 @@ export const register: Register = on => {
     if (e.tool === 'Agent') await $.ui.open({ id: PANE, title: 'Office' }).catch(() => {})
     if (id) {
       const call: Call = { tool: e.tool, detail: detailOf(e), at: await $.clock.now() }
-      await update($, activity, a => ({ ...a, [id]: { log: [...(a[id]?.log ?? []), call].slice(-3), count: (a[id]?.count ?? 0) + 1 } }))
+      await update($, activity, a => ({ ...a, [id]: { log: [...(a[id]?.log ?? []), call].slice(-20), count: (a[id]?.count ?? 0) + 1 } }))
       await update($, inflight, f => ({ ...f, [id]: { ...f[id], [key]: call } }))
     }
     try {
@@ -266,6 +268,8 @@ export const register: Register = on => {
     const known = await read($, seen)
     const lives = await read($, life)
     const pulses = new Map(list.map(d => [d.id, pulse(d, lives[d.id], now)]))
+    const open = new Set(await read($, expanded))
+    const toggle = (id: string) => update($, expanded, x => (x.includes(id) ? x.filter(i => i !== id) : [...x, id]))
     if (list.length === 0) return <Text dimColor>Office is empty. No agents hired yet. /office-demo shows mock ones.</Text>
 
     const cols = Math.max(1, Math.floor((e.viewport?.columns ?? 80) / 38))
@@ -278,6 +282,7 @@ export const register: Register = on => {
       const out = mood === 'done' || mood === 'failed'
       // label falls back to description when there is no progress summary: then there is nothing to say.
       const doing = mood !== 'done' && d.label !== d.name && d.label !== d.description ? oneLine(d.label) : ''
+      const isOpen = open.has(d.id)
       return (
         <Box key={d.id} flexDirection="column" borderStyle="round" borderColor={color} paddingX={1} width={36}>
           <Box flexDirection="row"><Text bold>#{no} </Text><Text bold>{d.name}</Text></Box>
@@ -285,8 +290,15 @@ export const register: Register = on => {
           <Text>in {hhmm(d.startTime)}{out ? ` out ${hhmm(finishedAt)}` : ''}</Text>
           <Text>on the clock {ago((out ? finishedAt : now) - d.startTime)}</Text>
           <Text dimColor>{d.costIsEstimate ? '≈' : ''}{usd(d.cost)}</Text>
-          {doing ? <Text dimColor wrap="truncate-end">{doing}</Text> : null}
-          {out ? <Button key={`dismiss-${d.id}`} dimColor onPress={() => dismiss($, [d.id])}>✕ Dismiss</Button> : null}
+          {isOpen ? null : doing ? <Text dimColor wrap="truncate-end">{doing}</Text> : null}
+          {isOpen && d.description && d.description !== d.name ? <Text>task: {d.description}</Text> : null}
+          {isOpen && d.label !== d.name && d.label !== d.description ? <Text dimColor>{d.label}</Text> : null}
+          {isOpen ? <Text bold>{d.calls} tool call{d.calls === 1 ? '' : 's'}{d.log.length ? ', recent:' : ''}</Text> : null}
+          {isOpen ? d.log.map((c, i) => <Text key={`call-${d.id}-${i}`} dimColor wrap="truncate-end">{hhmm(c.at)} {c.tool} {c.detail}</Text>) : null}
+          <Box flexDirection="row" gap={2}>
+            <Button key={`expand-${d.id}`} dimColor onPress={() => toggle(d.id)}>{isOpen ? '▴ Collapse' : '▾ Expand'}</Button>
+            {out ? <Button key={`dismiss-${d.id}`} dimColor onPress={() => dismiss($, [d.id])}>✕ Dismiss</Button> : null}
+          </Box>
         </Box>
       )
     }
