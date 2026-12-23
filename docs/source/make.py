@@ -37,11 +37,21 @@ def cubicle(s, x, y, h, no, name, mood, word, inout, clock, cost, doing=''):
     s.put(x + 2, y + 3, inout); s.put(x + 2, y + 4, f'on the clock {clock}'); s.put(x + 2, y + 5, cost, 'd')
     r = y + 6
     if doing: s.put(x + 2, r, doing[:32], 'd'); r += 1
-    if mood in ('done', 'failed'): s.put(x + 2, r, '✕ Dismiss', 'd')
+    s.put(x + 2, r, '▾ Expand', 'd')
 
-def header(s, x, y, parts, dismiss, right):
+# The Clocked out section: (no, name, mood, out, took, cost, what it did, opened before)
+def clocked(s, x, y, right, entries):
+    s.put(x, y, 'Clocked out', 'b')
+    n = sum(e[7] for e in entries)
+    if n: s.put(right - len(f'Clear read ({n})'), y, f'Clear read ({n})', 'd')
+    for i, (no, name, mood, out, took, cost, did, read) in enumerate(entries):
+        cls, dot = MOOD[mood]; r = y + 1 + 2 * i; title = f'#{no} {name}'
+        s.put(x, r, dot, 'd' if read else cls); s.put(x + 2, r, title, 'd' if read else 'r' if mood == 'failed' else 'b')
+        s.put(x + 2 + len(title), r, f"{' · failed' if mood == 'failed' else ''} · out {out} · {took} · {cost}", 'd')
+        s.put(right - 4, r, 'More', 'd'); s.put(x + 2, r + 1, did, 'd' if read else '')
+
+def header(s, x, y, parts):
     for text, cls in parts: s.put(x, y, text, cls); x += len(text)
-    if dismiss: s.put(right - len(dismiss), y, dismiss, 'd')
 
 def frame(s, px, pw, chat, prompt=''):
     for i, (text, cls) in enumerate(chat): s.put(1, 1 + i, text, cls)
@@ -70,11 +80,11 @@ PX, PW = 80, 80
 def shot1():
     s = Screen(); frame(s, PX, PW, CHAT)
     x0 = PX + 2
-    header(s, x0, 2, [('office', 'b'), (' · ', 'd'), ('2 at work', 'g'), (' · ', 'd'), ('2 done', 'c'), (' · ', 'd'), ('total $1.76', '')], '✕ Dismiss all done (2)', PX + PW - 2)
+    header(s, x0, 2, [('office', 'b'), (' · ', 'd'), ('2 at work', 'g'), (' · ', 'd'), ('2 done', 'c'), (' · ', 'd'), ('total $1.76', '')])
     cubicle(s, x0, 4, 9, 1, 'Fix flaky login test', 'working', 'working', 'in 10:14', '3m 12s', '$0.41', 'Running the login tests again')
     cubicle(s, x0 + 37, 4, 9, 2, 'Update API docs', 'working', 'working', 'in 10:15', '2m 40s', '$0.83', 'Adding examples to docs/api.md')
-    cubicle(s, x0, 14, 9, 3, 'Fix repeated text on site', 'done', 'done', 'in 10:22 out 10:22', '21s', '$0.26')
-    cubicle(s, x0 + 37, 14, 9, 4, 'Check broken links', 'done', 'done', 'in 10:15 out 10:19', '4m 2s', '$0.26')
+    clocked(s, x0, 14, PX + PW - 2, [(3, 'Fix repeated text on site', 'done', '10:22', '21s', '$0.26', 'Removed the duplicate paragraph', False),
+        (4, 'Check broken links', 'done', '10:19', '4m', '$0.26', 'All 86 links work', True)])
     return s
 
 def shot2():
@@ -86,25 +96,25 @@ def shot2():
             ('● Agent(Plan the migration)', 'b'), ('  ⎿  Waiting for your answer', 'd')]
     s = Screen(); frame(s, PX, PW, chat, 'yes, keep the old column for now')
     x0 = PX + 2
-    header(s, x0, 2, [('office', 'b'), (' · ', 'd'), ('2 at work', 'g'), (' · ', 'd'), ('1 done', 'c'), (' · ', 'd'), ('1 failed', 'r'), (' · ', 'd'), ('total $1.58', '')], '✕ Dismiss all done (2)', PX + PW - 2)
+    header(s, x0, 2, [('office', 'b'), (' · ', 'd'), ('2 at work', 'g'), (' · ', 'd'), ('1 done', 'c'), (' · ', 'd'), ('1 failed', 'r'), (' · ', 'd'), ('total $1.58', '')])
     cubicle(s, x0, 4, 9, 1, 'Run full test suite', 'slacking', 'SLACKING · quiet 6m', 'in 10:02', '11m 30s', '$0.31', 'Running the integration tests')
-    cubicle(s, x0 + 37, 4, 9, 2, 'Find flaky test cause', 'failed', 'failed', 'in 10:05 out 10:12', '7m 4s', '$0.09', 'Could not reach the test server')
-    cubicle(s, x0, 14, 9, 3, 'Fix repeated text on site', 'done', 'done', 'in 10:22 out 10:22', '21s', '$0.26')
-    cubicle(s, x0 + 37, 14, 9, 4, 'Plan the migration', 'waiting', 'waiting', 'in 10:08', '5m 51s', '$0.92', 'Asked which column to keep')
+    cubicle(s, x0 + 37, 4, 9, 4, 'Plan the migration', 'waiting', 'waiting', 'in 10:08', '5m 51s', '$0.92', 'Asked which column to keep')
+    clocked(s, x0, 14, PX + PW - 2, [(3, 'Fix repeated text on site', 'done', '10:22', '21s', '$0.26', 'Removed the duplicate paragraph', False),
+        (2, 'Find flaky test cause', 'failed', '10:12', '7m', '$0.09', 'Could not reach the test server', False)])
     t = '#3 Fix repeated text on site clocked out: Removed the duplicate paragraph'
     s.box(1, H - 9, len(t) + 4, 3, 'c'); s.put(3, H - 8, t)
     return s
 
 def shot3():
-    s = Screen(118, 25); x0 = 2
-    s.box(0, 0, 118, 25, "d", "Office")
-    header(s, x0, 2, [('office', 'b'), (' · ', 'd'), ('4 at work', 'g'), (' · ', 'd'), ('1 done', 'c'), (' · ', 'd'), ('1 failed', 'r'), (' · ', 'd'), ('total ≈$3.03', '')], '✕ Dismiss all done (2)', 116)
-    cubicle(s, x0, 4, 9, 1, 'Research API rate limits', 'done', 'done', 'in 09:41 out 09:48', '6m 55s', '$0.84')
-    cubicle(s, x0 + 37, 4, 9, 2, 'Build menu bar app', 'working', 'working', 'in 09:52', '18m 3s', '≈$1.27', 'Compiling the release build')
-    cubicle(s, x0 + 74, 4, 9, 3, 'Review login form', 'working', 'working', 'in 10:01', '9m 12s', '$0.06', 'Reading LoginForm.tsx')
-    cubicle(s, x0, 14, 9, 4, 'Find flaky test cause', 'failed', 'failed', 'in 10:05 out 10:12', '7m 4s', '$0.01', 'Could not reach the test server')
-    cubicle(s, x0 + 37, 14, 9, 5, 'Run full test suite', 'slacking', 'SLACKING · quiet 47m', 'in 09:18', '52m 10s', '$0.31', 'Running the integration tests')
-    cubicle(s, x0 + 74, 14, 9, 6, 'Plan the migration', 'waiting', 'waiting', 'in 09:55', '15m 40s', '$0.92', 'Asked which column to keep')
+    s = Screen(118, 23); x0 = 2
+    s.box(0, 0, 118, 23, "d", "Office")
+    header(s, x0, 2, [('office', 'b'), (' · ', 'd'), ('3 at work', 'g'), (' · ', 'd'), ('2 done', 'c'), (' · ', 'd'), ('1 failed', 'r'), (' · ', 'd'), ('total ≈$3.41', '')])
+    cubicle(s, x0, 4, 9, 2, 'Build menu bar app', 'working', 'working', 'in 09:52', '18m 3s', '≈$1.27', 'Compiling the release build')
+    cubicle(s, x0 + 37, 4, 9, 5, 'Run full test suite', 'slacking', 'SLACKING · quiet 6m', 'in 09:18', '52m 10s', '$0.31', 'Running the integration tests')
+    cubicle(s, x0 + 74, 4, 9, 6, 'Plan the migration', 'waiting', 'waiting on a job', 'in 09:55', '15m 40s', '$0.92', 'Testing it on a copy')
+    clocked(s, x0, 14, 116, [(4, 'Find flaky test cause', 'failed', '10:12', '7m', '$0.01', 'Could not reach the test server', False),
+        (3, 'Review login form', 'done', '10:10', '9m', '$0.06', 'Two small problems found, both in the error messages', False),
+        (1, 'Research API rate limits', 'done', '09:48', '6m', '$0.84', 'Found the size limits for 8 items', True)])
     return s
 
 for name, s, title, sc in [('1-office', shot1(), 'claude — my-app', 1.0), ('2-slacking', shot2(), 'claude — my-app', 1.0), ('3-cubicles', shot3(), 'Office pane, close up', 1.36)]:

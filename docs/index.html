@@ -142,24 +142,24 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
     <img class="icon" src="icon.svg" width="96" height="96" alt="Office Mod icon: a white desk between two cubicle walls on a teal-to-blue rounded square">
     <h1>Office <span>Mod</span></h1>
     <p class="tag">Every Claude Code subagent gets its own cubicle.</p>
-    <p class="lede">Open the Office pane and watch your agents at work: each one sits in a numbered cubicle with its task, what it is doing right now, its cost and how long it's been on the clock. Workers that go quiet for five minutes are marked slacking, finished ones clock out with a toast and a chime, and a Dismiss button (or Dismiss all done) clears them away, and more.</p>
+    <p class="lede">Open the Office pane and watch your agents at work: each one sits in a numbered cubicle with its task, what it is doing right now, its cost and how long it's been on the clock. Workers that go quiet for five minutes are marked slacking, and finished ones clock out with a toast and a chime, then move to a list that says in one line what each of them did. In the Claude desktop app, click a cubicle to see the agent's task, live activity, report and the pictures it made, and more.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install</a>
       <a class="btn" href="https://github.com/hertn/office-mod" target="_blank" rel="noopener">View on GitHub</a>
     </div>
-    <p class="note">A free, open source mod (MIT) for Claude Code. The pictures are mock-ups drawn from the pane's real layout.</p>
+    <p class="note">A free, open source mod (MIT) for Claude Code. The pictures are mock-ups drawn from the pane's real layout in the terminal.</p>
   </header>
   <section class="wrap gal" id="gal" aria-label="Screenshots">
     <div class="gal-stage">
-      <img id="galImg" src="screenshots/1-office.png" alt="Claude Code with the Office pane docked on the right: four agents in numbered cubicles, two working, two done">
+      <img id="galImg" src="screenshots/1-office.png" alt="Claude Code with the Office pane docked on the right: two agents working in numbered cubicles, two more in the Clocked out list with a line on what they did">
       <button type="button" class="gal-btn gal-on gal-prev" id="galPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="gal-btn gal-on gal-next" id="galNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="gal-cap" id="galCap">The Office docked beside the chat: two at work, two done  ·  1 of 3</p>
+    <p class="gal-cap" id="galCap">The Office docked beside the chat: two at work, two clocked out  ·  1 of 3</p>
     <div class="gal-strip">
-        <button type="button" data-src="screenshots/1-office.png" data-cap="The Office docked beside the chat: two at work, two done" aria-label="Show: The Office docked beside the chat: two at work, two done" aria-current="true"><img src="screenshots/1-office.png" alt="Claude Code with the Office pane docked on the right: four agents in numbered cubicles, two working, two done" loading="lazy"></button>
-        <button type="button" data-src="screenshots/2-slacking.png" data-cap="A slacker, a failure, a worker waiting for you, and a clock-out toast" aria-label="Show: A slacker, a failure, a worker waiting for you, and a clock-out toast"><img src="screenshots/2-slacking.png" alt="One agent marked slacking, one failed, one waiting, and a clocked-out toast" loading="lazy"></button>
-        <button type="button" data-src="screenshots/3-cubicles.png" data-cap="Close up: six cubicles, every mood" aria-label="Show: Close up: six cubicles, every mood"><img src="screenshots/3-cubicles.png" alt="Close-up of the Office pane with six cubicles" loading="lazy"></button>
+        <button type="button" data-src="screenshots/1-office.png" data-cap="The Office docked beside the chat: two at work, two clocked out" aria-label="Show: The Office docked beside the chat: two at work, two clocked out" aria-current="true"><img src="screenshots/1-office.png" alt="Claude Code with the Office pane docked on the right: two agents working in numbered cubicles, two more in the Clocked out list with a line on what they did" loading="lazy"></button>
+        <button type="button" data-src="screenshots/2-slacking.png" data-cap="A slacker, a worker waiting for you, a failure, and a clock-out toast" aria-label="Show: A slacker, a worker waiting for you, a failure, and a clock-out toast"><img src="screenshots/2-slacking.png" alt="One agent marked slacking, one waiting, a failed one in the Clocked out list, and a clocked-out toast" loading="lazy"></button>
+        <button type="button" data-src="screenshots/3-cubicles.png" data-cap="Close up: three cubicles, and the Clocked out list below" aria-label="Show: Close up: three cubicles, and the Clocked out list below"><img src="screenshots/3-cubicles.png" alt="Close-up of the Office pane: a working, a slacking and a waiting agent in cubicles, and three clocked out below" loading="lazy"></button>
     </div>
     <dialog class="gal-lb" id="galLb" aria-label="Screenshot, full size">
       <div class="gal-lb-in">
@@ -181,12 +181,14 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
   <section class="wrap" aria-labelledby="features">
     <h2 id="features">Features</h2>
     <div class="feat">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></div><h3>A cubicle per agent</h3><p>Every subagent gets a numbered, bordered cubicle with its task and the line it is working on right now. Green is working, yellow waiting or slacking, blue done, red failed.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></div><h3>A cubicle per agent</h3><p>Every subagent gets a numbered, bordered cubicle with its task and the line it is working on right now. Green is working, yellow waiting or slacking. Its number never changes, and a resumed agent gets its cubicle back.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></div><h3>Detail view in the desktop app</h3><p>In the Code tab, click a cubicle for the full task, live activity, the report and the pictures the agent made, such as renders and previews. No extra tokens, and the pictures stay on your computer. Pictures need a Mac.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H9"/></svg></div><h3>Clocked out</h3><p>Finished agents move to their own list, with one line on what each one did. The newest five show, older ones fold away, and a failed one stays in sight until you open it.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>On the clock</h3><p>Clock-in and clock-out times, how long each agent has been at it, and what it cost so far. The header adds up the whole office.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div><h3>Slacking spotted</h3><p>Five minutes with no tokens moving, no tool call in flight and no model request is slacking. Long test runs count as work, and waiting for you never counts.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div><h3>Slacking spotted</h3><p>Five minutes with no tokens moving, no tool call in flight and no model request is slacking. Long test runs count as work, and waiting for you or for a background job never counts.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Toasts and a chime</h3><p>A toast when a worker starts slacking, clocks out or fails, and a chime when it clocks out, so you can look away.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><h3>Expand a cubicle</h3><p>The Expand button on each cubicle shows the full task, the whole progress line and its last 20 tool calls with times, so you can see exactly what the agent is doing.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></div><h3>Dismiss when done</h3><p>A Dismiss button on each finished cubicle, Dismiss all done in the header, or <code>/office-clear</code>. Finished cubicles stay until you clear them.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><h3>Expand in the terminal</h3><p>The Expand button on each cubicle shows the task, the whole progress line and its last 20 tool calls with times. More on a clocked-out agent shows the start of its report.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></div><h3>Clear what you've read</h3><p>Clear read removes only the finished agents you have opened. You can also dismiss them one by one, or remove them all with <code>/office-clear</code>.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>Tidier agent list</h3><p>Claude Code's own agent list under the prompt folds to one line. <code>/agentlist</code> unfolds it. Try it all with mock agents: <code>/office-demo</code>.</p></div>
     </div>
   </section>
@@ -197,7 +199,7 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
     <ul class="say">
       <li><code>/office</code> opens the Office pane. It also opens by itself when an agent starts.</li>
       <li><code>/office-demo</code> fills the office with mock agents, and takes them away again.</li>
-      <li><code>/office-clear</code> clears every finished cubicle.</li>
+      <li><code>/office-clear</code> clears every finished agent, opened or not.</li>
       <li><code>/agentlist</code> folds or unfolds Claude Code's agent list under the prompt.</li>
     </ul>
   </section>
@@ -206,9 +208,17 @@ dialog.gal-lb::backdrop{background:rgba(6,6,8,.95)}
     <h2 id="install">Install</h2>
     <p>At the prompt of a Claude Code terminal session:</p>
     <pre><code>/plugin install office --marketplace hertn/office-mod</code></pre>
-    <p>Answer <code>y</code> to add the marketplace, then press Enter for the user scope. The mod is active right away, and in every session after that. From a shell:</p>
+    <p>The mod is active right away, and in every session after that. From a shell:</p>
     <pre><code>claude plugin install office --marketplace hertn/office-mod</code></pre>
-    <p>In the Claude desktop app, click + next to the prompt box, then Plugins, Add marketplace with <code>hertn/office-mod</code>, then Add plugin. Needs a Claude Code version with mods. Details are in the <a href="https://github.com/hertn/office-mod#readme" target="_blank" rel="noopener">README</a>.</p>
+    <p>For the Claude desktop app, run the shell command once, then start a new local session in the app's Code tab. Regular Claude chat, outside the Code tab, is not supported. Needs a Claude Code version with mods. Details are in the <a href="https://github.com/hertn/office-mod#readme" target="_blank" rel="noopener">README</a>.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="updating">
+    <h2 id="updating">Updating</h2>
+    <p>Turn on auto-update once, in <code>/plugin</code> &gt; Marketplaces &gt; office-mod. Or update by hand with both commands, in this order, then restart Claude Code:</p>
+    <pre><code>claude plugin marketplace update office-mod
+claude plugin update office@office-mod</code></pre>
+    <p>What changed in each version is in the <a href="https://github.com/hertn/office-mod/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
   </section>
 
   <section class="wrap" aria-labelledby="support">
