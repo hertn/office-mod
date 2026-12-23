@@ -275,3 +275,40 @@ test('Expand shows full task, full progress and recent tool calls; Collapse hide
   expect(await ui.find({ type: 'Text', text: /^task:/ })).toBeUndefined()
   await ui.unmount()
 })
+
+test('cubicles per row: the pane body off the terminal, the viewport on it; a widget shows counts only', async ($, on) => {
+  const clock = mock.clock(on, { now: 10 * 60 * 1000 })
+  const now = clock.now()
+  const agents = ['a1', 'a2', 'a3', 'a4'].map((id, i) => agent(id, now - 60000 + i, i ? {} : { status: 'completed', taskStatus: 'completed' }))
+  on('agent.list', () => ({ value: agents }))
+  const viewport = { columns: 200, rows: 50 }
+  type Node = { children?: Node[] }
+  // The header is the first child, the rows of cubicles the rest.
+  const perRow = async (surface: 'terminal' | 'desktop', bodyColumns: number) => {
+    const ui = await $.ui.mount({ ...PANE, props: { ...PANE.props, bodyColumns }, viewport, surface })
+    const rows = ((await ui.drawn()) as Node).children?.slice(1).map(r => r.children?.length)
+    await ui.unmount()
+    return rows
+  }
+  expect(await perRow('desktop', 40)).toEqual([1, 1, 1, 1])
+  expect(await perRow('desktop', 80)).toEqual([2, 2])
+  expect(await perRow('terminal', 40)).toEqual([4])
+
+  const ui = await $.ui.mount({ ...PANE, props: { ...PANE.props, bodyColumns: 40, placement: 'widget' }, viewport, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /^office · 3 at work · 1 done · total / })).toBeDefined()
+  expect(await ui.findAll({ type: 'Button' })).toEqual([])
+  expect(await ui.find({ type: 'Text', text: /^on the clock/ })).toBe(undefined)
+  await ui.unmount()
+})
+
+test('the agent list stays whole on desktop', async ($, on) => {
+  const seenProps: Record<string, { body?: string; isHidden: boolean }> = {}
+  on('ui.render', { component: 'AgentRow' }, async (_, e, next) => { seenProps[e.props.id] = e.props; return next(e) })
+  for (const id of ['a1', 'a2']) {
+    const ui = await $.ui.mount({ plugin: 'office', surface: 'desktop', component: 'AgentRow', requestId: id,
+      props: { ...agent(id, 0, {}), rowIds: ['a1', 'a2'], isHidden: false } })
+    await ui.unmount()
+    expect(seenProps[id]?.isHidden).toBe(false)
+    expect(seenProps[id]?.body).toBe(undefined)
+  }
+})

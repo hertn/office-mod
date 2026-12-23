@@ -217,7 +217,8 @@ export const register: Register = on => {
 
   // Folded: the first row speaks for all, the rest hidden. shortcut: counts rows incl. finished undrawn ones; filter by status if the number looks high.
   on('ui.render', { component: 'AgentRow' }, async ($, e, next) => {
-    if (await read($, rowsOpen)) return next(e)
+    // The app's Background tasks list stays whole.
+    if (e.surface !== 'terminal' || (await read($, rowsOpen))) return next(e)
     const n = e.props.rowIds.length
     return e.props.rowIds[0] === e.props.id
       ? next({ ...e, props: { ...e.props, body: `${n} agent${n === 1 ? '' : 's'} · /agentlist to unfold`, isHidden: false } })
@@ -272,7 +273,9 @@ export const register: Register = on => {
     const toggle = (id: string) => update($, expanded, x => (x.includes(id) ? x.filter(i => i !== id) : [...x, id]))
     if (list.length === 0) return <Text dimColor>Office is empty. No agents hired yet. /office-demo shows mock ones.</Text>
 
-    const cols = Math.max(1, Math.floor((e.viewport?.columns ?? 80) / 38))
+    const isWidget = e.props.placement === 'widget' // the app's minimized pane: counts only, clicks may not reach it
+    const width = e.surface === 'terminal' ? (e.viewport?.columns ?? 80) : e.props.bodyColumns
+    const cols = Math.max(1, Math.floor(width / 38))
     const cubicle = (d: Desk, no: number) => {
       const { mood, reason } = pulses.get(d.id)!
       const color = mood === 'failed' ? 'error' : mood === 'done' ? 'cyan' : mood === 'working' ? 'success' : mood === 'idle' ? undefined : 'warning'
@@ -319,9 +322,9 @@ export const register: Register = on => {
             {count('failed') ? <Text dimColor> · </Text> : null}{count('failed') ? <Text color="error">{count('failed')} failed</Text> : null}
             <Text dimColor> · </Text><Text>total {list.some(d => d.costIsEstimate) ? '≈' : ''}{usd(total)}</Text>
           </Text>
-          {outCount ? <Button key="dismiss-all" dimColor onPress={() => dismissDone($)}>✕ Dismiss all done ({outCount})</Button> : null}
+          {outCount && !isWidget ? <Button key="dismiss-all" dimColor onPress={() => dismissDone($)}>✕ Dismiss all done ({outCount})</Button> : null}
         </Box>
-        {rows.map((r, i) => (
+        {isWidget ? null : rows.map((r, i) => (
           <Box key={`row-${i}`} flexDirection="row" gap={1}>{r.map(d => cubicle(d, list.indexOf(d) + 1))}</Box>
         ))}
       </Box>

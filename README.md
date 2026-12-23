@@ -74,7 +74,7 @@ as slacking. Every change to slacking, done or failed shows a toast, and clockin
 | `/office` | Open the Office pane |
 | `/office-demo` | Fill the office with mock agents to try it (run again to remove them) |
 | `/office-clear` | Clear every finished cubicle |
-| `/agentlist` | Fold or unfold Claude Code's own agent list under the prompt (folded to one line by default) |
+| `/agentlist` | Terminal only: fold or unfold Claude Code's own agent list under the prompt (folded to one line by default) |
 
 ## Requirements
 
