@@ -31,6 +31,17 @@ to see the agent's task, live activity, report and the pictures it made, and mor
   <img src="docs/screenshots/3-cubicles.png" width="420" alt="Close-up of the Office pane: a working, a slacking and a waiting agent in cubicles, and three clocked out below">
 </p>
 
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/4-desktop.png" alt="Illustration with demo agents, not a real screenshot: the Office pane beside a session in the desktop app's Code tab, five agents in cubicles, one of them waiting on a job, and the Clocked out list below with a 3 earlier button"></td>
+    <td width="50%"><img src="docs/screenshots/5-desktop-detail.png" alt="Illustration with demo agents, not a real screenshot: the detail view of an agent building a 3D model, with its status, task, latest message, three renders of a striped ball and its tool calls"></td>
+  </tr>
+  <tr>
+    <td>Desktop app, illustration with demo agents: cubicles and the Clocked out list</td>
+    <td>Desktop app, illustration with demo agents: one agent's detail view</td>
+  </tr>
+</table>
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
@@ -122,7 +133,7 @@ claude plugin validate .
 ```
 
 Claude Code writes the API types to `.claude-plugin/types/` when it loads the mod (git ignores the
-folder). The screenshots are mock-ups built from the pane's real layout in the terminal: `docs/source/render.sh`
+folder). The screenshots are mock-ups with demo agents, built from the pane's real layout: `docs/source/render.sh`
 redraws them.
 
 ## Support

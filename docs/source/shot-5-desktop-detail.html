@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1280px;height:800px;background:linear-gradient(135deg,#1d3b46,#14233a);display:flex;align-items:center;justify-content:center;font:11.5px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:#ececec}
+.app{width:1240px;height:770px;background:#191919;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);overflow:hidden;display:flex}
+.side{width:160px;background:#141414;border-right:1px solid #2c2c2c;padding:0 8px}
+.lights{height:38px;display:flex;align-items:center;gap:8px;padding-left:6px}.lights i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.side p{margin:0;padding:5px 8px;border-radius:6px}.side .sel{background:#323232;margin-top:18px}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0}.top{height:38px;flex:none;border-bottom:1px solid #2c2c2c;display:flex;align-items:center;padding:0 14px}
+.talk{flex:1;padding:22px 30px}.talk p{margin:0 0 14px}.talk .me{background:#262626;border-radius:9px;padding:9px 12px;margin:0 0 20px 70px}
+.ask{margin:0 24px 10px;background:#262626;border:1px solid #363636;border-radius:10px;padding:11px 14px}.under{padding:0 30px 14px}
+.pane{width:600px;flex:none;border-left:1px solid #2c2c2c}.tab{background:#262626;border:1px solid #363636;border-radius:7px;padding:3px 10px;margin-left:-6px}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:6px}
+.cub{flex:1;min-width:0;border:1px solid;border-radius:8px;padding:4px 8px}.cub>div,.did,.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seat{flex:1;padding:0 9px}
+.out{padding:0 8px}.did{padding-left:14px}.btn{display:inline-block;background:#2d2d2d;color:#949494;border-radius:6px;padding:3px 9px}
+.shots{display:flex;gap:8px}.shots div{width:172px}.shots img{display:block;width:172px;border-radius:3px}
+b{font-weight:600}.d{color:#949494}.g{color:#46b946}.c{color:#2fb89a}.r{color:#f07f7f}.y{color:#e0941f}
+</style></head><body><div class="app">
+<div class="side"><div class="lights"><i></i><i></i><i></i></div><p>+ &nbsp;New</p><p class="sel">Build a 3D model</p></div>
+<div class="chat"><div class="top">Build a 3D model</div><div class="talk"><p class="me">Build a 3D model of a striped beach ball. While that runs, get the rest of the to-do list done.</p>
+<p>I'll give each job to its own agent, so they run side by side.</p><p class="d">14 agents started</p><p>Nine have finished. The model is on its last render, and the full test suite is still running.</p></div>
+<div class="ask d">Type / for commands</div><div class="under d">my-app &nbsp;·&nbsp; Local</div></div>
+<div class="pane"><div class="top"><span class="tab">Plugin <span class="d">office &nbsp;×</span></span></div><div class="body"><div><span class="btn" style="color:#ececec">‹ Back</span></div><div><div><b>#6 Build 3D model</b></div><div class="g">● working</div><div>in 10:22</div><div>on the clock 18m 0s</div><div class="d">≈$1.27</div></div>
+<div><b>Task</b><div>Build a 3D model of a striped beach ball in Blender. Plan the shape first, then write one Python script that makes it. Render a wireframe, a clay preview and a finished picture, and fix what looks wrong between them. Keep the light soft and from the top left, the background plain…</div><span class="btn">Show all</span></div>
+<div><b>Latest</b><div>The clay preview looks round and the light is right. Rendering the finished picture with the stripes now.</div></div>
+<div><b>Pictures</b><div class="shots"><div><img src="ball-final.png" alt=""><span class="d">ball-final.png · 10:39</span></div><div><img src="ball-clay.png" alt=""><span class="d">ball-clay.png · 10:36</span></div><div><img src="ball-wire.png" alt=""><span class="d">ball-wire.png · 10:33</span></div></div></div><div><b>42 tool calls, newest first</b><div class="d">10:39 Bash blender -b -P ball.py -- final</div><div class="d">10:36 Bash blender -b -P ball.py -- clay</div><div class="d">10:33 Bash blender -b -P ball.py -- wire</div><div class="d">10:31 Write ball.py</div></div></div></div></div></body></html>

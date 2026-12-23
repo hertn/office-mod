@@ -119,3 +119,51 @@ def shot3():
 
 for name, s, title, sc in [('1-office', shot1(), 'claude — my-app', 1.0), ('2-slacking', shot2(), 'claude — my-app', 1.0), ('3-cubicles', shot3(), 'Office pane, close up', 1.36)]:
     open(os.path.join(D, f'shot-{name}.html'), 'w').write(page(title, s.html(), sc))
+
+# The desktop app's Code tab, drawn as HTML: the /office-demo agents at 10:40, laid out as register.tsx draws them for `desktop`.
+# One difference: the demo's #5 waits for another agent; here it waits on its own background job, to show that status.
+E = html.escape
+
+def app(pane):
+    css = open(os.path.join(D, 'app.css')).read()
+    return f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="app">
+<div class="side"><div class="lights"><i></i><i></i><i></i></div><p>+ &nbsp;New</p><p class="sel">Build a 3D model</p></div>
+<div class="chat"><div class="top">Build a 3D model</div><div class="talk"><p class="me">Build a 3D model of a striped beach ball. While that runs, get the rest of the to-do list done.</p>
+<p>I'll give each job to its own agent, so they run side by side.</p><p class="d">14 agents started</p><p>Nine have finished. The model is on its last render, and the full test suite is still running.</p></div>
+<div class="ask d">Type / for commands</div><div class="under d">my-app &nbsp;·&nbsp; Local</div></div>
+<div class="pane"><div class="top"><span class="tab">Plugin <span class="d">office &nbsp;×</span></span></div><div class="body">{pane}</div></div></div></body></html>'''
+
+def facts(no, name, mood, word, start, clock, cost):
+    cls, dot = MOOD[mood]
+    return f'<div><b>#{no} {E(name)}</b></div><div class="{cls}">{dot} {word}</div><div>in {start}</div><div>on the clock {clock}</div><div class="d">{cost}</div>'
+
+def app1():
+    desks = [(1, 'Run full test suite', 'working', 'working', '09:48', '52m 0s', '$0.31', 'Running the integration tests'),
+        (5, 'Plan the migration', 'waiting', 'waiting on a job', '10:15', '25m 0s', '$0.92', 'Testing the migration on a copy'),
+        (6, 'Build 3D model', 'working', 'working', '10:22', '18m 0s', '≈$1.27', 'Rendering the last preview, checking the light on the left side'),
+        (8, 'Review login form', 'slacking', 'SLACKING · quiet 6m', '10:28', '12m 0s', '$0.06', 'Waiting on nothing in particular'),
+        (14, 'Write README', 'working', 'working', '10:39', '10s', '$0.00', 'Starting up')]
+    cubs = [f'<div class="cub {MOOD[d[2]][0]}"><div style="color:#ececec">{facts(*d[:7])}<div class="d name">{d[7]}</div><div class="d">Open ›</div></div></div>' for d in desks] + ['<div class="seat"></div>']
+    out = [(13, 'Rename the photo folders', 'done', '10:39', '2m', '$0.05', 'Renamed 214 folders to YYYY-MM-DD place.'),
+        (11, 'Compare two backup tools', 'done', '10:38', '6m', '$0.10', 'Both tools restore correctly; the second one is twice as fast over the network.'),
+        (9, 'Check links on the site', 'done', '10:36', '7m', '$0.15', 'All 86 links work except two: the old shop page and the 2019 press kit.'),
+        (12, 'Translate the menu', 'done', '10:35', '2m', '$0.20', 'Translated 41 menu items into Finnish and Estonian. Two dish names were kept as they are.'),
+        (7, 'Fix the clock widget', 'done', '10:34', '7m', '$0.25', 'The widget lost an hour because it ignored daylight saving time. Fixed and tested on both dates.'),
+        (10, 'Find flaky test cause', 'failed', '10:33', '2m', '$0.01', 'Search returned nothing usable')]
+    rows = ''.join(f'''<div class="out"><div class="name"><span class="{MOOD[m][0]}">{MOOD[m][1]}</span> <b{' class="r"' if m == 'failed' else ''}>#{no} {n}</b><span class="d">{' · failed' if m == 'failed' else ''} · out {at} · {took} · {cost}</span></div><div class="did">{did}</div></div>''' for no, n, m, at, took, cost, did in out)
+    return ('<div><b>office</b> <span class="d">·</span> <span class="g">5 at work</span> <span class="d">·</span> <span class="c">8 done</span> <span class="d">·</span> <span class="r">1 failed</span> <span class="d">·</span> total ≈$4.81</div>'
+        + ''.join(f'<div class="row">{cubs[i]}{cubs[i + 1]}</div>' for i in (0, 2, 4)) + f'<div><b>Clocked out</b>{rows}<span class="btn">3 earlier</span></div>')
+
+def app2():
+    task = ('Build a 3D model of a striped beach ball in Blender. Plan the shape first, then write one Python script that makes it. '
+        'Render a wireframe, a clay preview and a finished picture, and fix what looks wrong between them. Keep the light soft and '
+        'from the top left, the background plain and dark, and the stripes even. Report the script you wrote, the render settings and anything left open.')
+    shots = ''.join(f'<div><img src="ball-{n}.png" alt=""><span class="d">ball-{n}.png · {at}</span></div>' for n, at in (('final', '10:39'), ('clay', '10:36'), ('wire', '10:33')))
+    calls = ''.join(f'<div class="d">{c}</div>' for c in ('10:39 Bash blender -b -P ball.py -- final', '10:36 Bash blender -b -P ball.py -- clay', '10:33 Bash blender -b -P ball.py -- wire', '10:31 Write ball.py'))
+    return (f'''<div><span class="btn" style="color:#ececec">‹ Back</span></div><div>{facts(6, 'Build 3D model', 'working', 'working', '10:22', '18m 0s', '≈$1.27')}</div>
+<div><b>Task</b><div>{task[:280]}…</div><span class="btn">Show all</span></div>
+<div><b>Latest</b><div>The clay preview looks round and the light is right. Rendering the finished picture with the stripes now.</div></div>
+<div><b>Pictures</b><div class="shots">{shots}</div></div><div><b>42 tool calls, newest first</b>{calls}</div>''')
+
+for name, pane in [('4-desktop', app1()), ('5-desktop-detail', app2())]:
+    open(os.path.join(D, f'shot-{name}.html'), 'w').write(app(pane))
